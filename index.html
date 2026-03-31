@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h2>RAG Chatbot</h2>
+    <input id="question" type="text" />
+    <button onclick="ask()">Ask</button>
+    <p id="answer"></p>
+
+    <script>
+        async function ask() {
+            const question = document.getElementById("question").value;
+            const response = await fetch("http://127.0.0.1:8000/chat", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({question})
+            });
+            const data = await response.json();
+            document.getElementById("answer").innerText = data.answer;
+        }
+    </script>
+</body>
+</html>

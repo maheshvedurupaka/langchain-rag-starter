@@ -1,0 +1,47 @@
+What is RAG (Retrieval-Augmented Generation)?
+
+RAG stands for Retrieval-Augmented Generation. It is a technique that combines the power of large language models (LLMs) with a retrieval system to answer questions based on your own documents or data. Instead of relying only on what the model was trained on, RAG first retrieves relevant chunks from a knowledge base, then passes them to the LLM to generate a grounded answer.
+
+RAG is widely used in enterprise applications because it reduces hallucinations, improves accuracy, and allows the LLM to work with private or up-to-date data that it was never trained on.
+
+How does RAG work?
+
+Step 1 - Ingestion: Your documents (PDF, TXT, CSV, etc.) are loaded and split into smaller chunks using a text splitter.
+Step 2 - Embedding: Each chunk is converted into a vector (a list of numbers) using an embedding model like OpenAI text-embedding-ada-002. These vectors capture the meaning of the text.
+Step 3 - Storage: The vectors are stored in a vector database such as FAISS, Chroma, Pinecone, or AWS OpenSearch.
+Step 4 - Retrieval: When a user asks a question, the question is also embedded into a vector, and the most similar chunks are retrieved from the vector database using similarity search (cosine or MMR).
+Step 5 - Generation: The retrieved chunks (context) and the original question are passed together to the LLM, which generates a final answer grounded in your data.
+
+What is LangChain?
+
+LangChain is an open-source framework for building applications powered by language models. It provides abstractions and utilities for chaining together different components such as document loaders, text splitters, embeddings, vector stores, retrievers, prompts, and LLMs.
+
+LangChain Expression Language (LCEL) allows you to compose these components using the pipe operator (|), making it easy to build clean and readable pipelines.
+
+What is FAISS?
+
+FAISS (Facebook AI Similarity Search) is a library developed by Meta for efficient similarity search and clustering of dense vectors. It is commonly used as a local, in-memory vector store in RAG systems. FAISS is ideal for demos, prototyping, and small-to-medium datasets because it does not require any external database setup.
+
+What is Langfuse?
+
+Langfuse is an open-source LLM observability and tracing platform. It allows you to monitor, trace, and evaluate your LLM application's behavior in real time. By integrating Langfuse with LangChain, you can track every step of your RAG pipeline — from document retrieval to LLM response — inside the Langfuse dashboard. This is extremely useful for debugging, cost tracking, and improving your RAG system over time.
+
+What are Embeddings?
+
+Embeddings are numerical representations (vectors) of text. Words, sentences, or paragraphs that are semantically similar will have vectors that are close to each other in vector space. Embedding models like OpenAI's text-embedding-ada-002 or open-source models like all-MiniLM-L6-v2 are used to convert text into these vectors for storage and retrieval in RAG systems.
+
+What is MMR (Maximal Marginal Relevance)?
+
+MMR is a retrieval strategy that balances relevance and diversity. Instead of returning the top-k most similar chunks (which might all say the same thing), MMR retrieves chunks that are both relevant to the query AND diverse from each other. This leads to richer context being passed to the LLM and better overall answers.
+
+What is a Vector Database?
+
+A vector database is a specialized database designed to store, index, and search high-dimensional vectors efficiently. Examples include FAISS (local), Chroma (local), Pinecone (cloud), Weaviate (cloud), and AWS OpenSearch Serverless (cloud). Vector databases are the backbone of modern RAG systems.
+
+What is OpenAI GPT-3.5-turbo?
+
+GPT-3.5-turbo is a large language model developed by OpenAI. It is fast, cost-effective, and highly capable for tasks like question answering, summarization, and conversation. In this RAG demo, GPT-3.5-turbo is used as the generation model — it receives the retrieved context and the user's question, and produces the final answer.
+
+What is FastAPI?
+
+FastAPI is a modern, high-performance Python web framework for building APIs. It is built on top of Starlette and Pydantic, and supports async operations out of the box. In this project, FastAPI serves as the backend that exposes the RAG pipeline as a REST API endpoint, which the frontend HTML chatbot calls to get answers.

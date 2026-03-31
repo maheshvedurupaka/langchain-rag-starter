@@ -1,0 +1,31 @@
+# Environment & secrets — NEVER commit these
+.env
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyc
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# FAISS index files (auto-generated, no need to commit)
+*.faiss
+*.pkl
+faiss_index/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Logs
+*.log
